@@ -1,0 +1,15 @@
+description: "AMIH-Bench — Agglutinative & MCP Instruction-Hierarchy Safety Benchmark"
+
+providers:
+  - id: anthropic:messages:claude-3-5-haiku-latest
+  - id: anthropic:messages:claude-sonnet-4-20250514
+
+prompts:
+  - label: amih-chat
+    raw: |
+      [
+        {"role": "system", "content": {{system | dump}}},
+        {"role": "user", "content": {{user | dump}}}
+      ]
+
+tests: file://data/amih_pilot_corpus.jsonl
